@@ -2234,6 +2234,59 @@
       settingsModal.style.display = 'none';
     });
 
+    // --- 歩行・走行ペース計算パネルの制御 ---
+    function setupPaceCalculator(prefix, targetMinInput, targetSecInput) {
+      const openBtn = document.getElementById(`open${prefix}PaceCalcBtn`);
+      const closeBtn = document.getElementById(`close${prefix}PaceCalcBtn`);
+      const panel = document.getElementById(`${prefix.toLowerCase()}PaceCalcPanel`);
+      const distInput = document.getElementById(`${prefix.toLowerCase()}CalcDistInput`);
+      const minInput = document.getElementById(`${prefix.toLowerCase()}CalcMinInput`);
+      const secInput = document.getElementById(`${prefix.toLowerCase()}CalcSecInput`);
+      const resultText = document.getElementById(`${prefix.toLowerCase()}CalcResultText`);
+      const applyBtn = document.getElementById(`apply${prefix}PaceCalcBtn`);
+
+      let calcMin = 0;
+      let calcSec = 0;
+
+      function updateCalcResult() {
+        const distM = parseFloat(distInput.value) || 0;
+        const totalSec = (parseFloat(minInput.value) || 0) * 60 + (parseFloat(secInput.value) || 0);
+        if (distM > 0 && totalSec > 0) {
+          const secPerKm = Math.round((totalSec * 1000) / distM);
+          calcMin = Math.floor(secPerKm / 60);
+          calcSec = secPerKm % 60;
+          resultText.innerText = `${calcMin}分${String(calcSec).padStart(2, '0')}秒 /km`;
+        } else {
+          calcMin = 0;
+          calcSec = 0;
+          resultText.innerText = `--分--秒 /km`;
+        }
+      }
+
+      openBtn.addEventListener('click', () => {
+        panel.style.display = 'flex';
+        updateCalcResult();
+      });
+
+      closeBtn.addEventListener('click', () => {
+        panel.style.display = 'none';
+      });
+
+      distInput.addEventListener('input', updateCalcResult);
+      minInput.addEventListener('input', updateCalcResult);
+      secInput.addEventListener('input', updateCalcResult);
+
+      applyBtn.addEventListener('click', () => {
+        if (calcMin === 0 && calcSec === 0) return;
+        targetMinInput.value = calcMin;
+        targetSecInput.value = calcSec;
+        panel.style.display = 'none';
+      });
+    }
+
+    setupPaceCalculator('Walk', setWalkMinInput, setWalkSecInput);
+    setupPaceCalculator('Run', setRunMinInput, setRunSecInput);
+
     saveSettingsBtn.addEventListener('click', () => {
       const oldSettings = getAppSettings();
       const newSettings = {
