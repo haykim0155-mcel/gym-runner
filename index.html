@@ -41,7 +41,7 @@
 
     header {
       background: #14181f;
-      padding: 6px 12px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 8px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -143,7 +143,7 @@
       padding: 6px 8px;
       border-radius: 6px;
       text-align: right;
-      font-size: 1.15rem;
+      font-size: 16px;
       font-weight: 800;
       user-select: text;
       -webkit-user-select: text;
@@ -1302,6 +1302,7 @@
               <circle cx="75" cy="24" r="14" fill="#334155"/>
               <rect x="68" y="38" width="14" height="10" fill="#334155"/>
               <path d="M50 50 L100 50 L94 135 L56 135 Z" fill="#1e293b"/>
+              <polygon points="62,48 88,48 94,64 75,82 56,64" class="muscle-part" data-part="僧帽筋"/>
               <ellipse cx="43" cy="60" rx="10" ry="13" class="muscle-part" data-part="三角筋後部"/>
               <ellipse cx="107" cy="60" rx="10" ry="13" class="muscle-part" data-part="三角筋後部"/>
               <path d="M52 54 L73 54 L73 102 L58 96 Z" class="muscle-part" data-part="広背筋"/>
@@ -1582,27 +1583,27 @@
     // マシン初期データ
     // ==========================================
     const INITIAL_MACHINE_MASTER = [
-      { name: "チェスト・プレス", part: "大胸筋", weight: "27.5", reps: "10", sets: "3" },
-      { name: "ペクトラル・フライ", part: "大胸筋", weight: "35", reps: "10", sets: "3" },
-      { name: "ショルダー・プレス", part: "三角筋前側部", weight: "20", reps: "10", sets: "3" },
-      { name: "リア・デルトイド", part: "三角筋後部", weight: "27.5", reps: "10", sets: "3" },
+      { name: "チェスト・プレス", part: "大胸筋・上腕三頭筋・三角筋（前部）", weight: "27.5", reps: "10", sets: "3" },
+      { name: "ペクトラル・フライ", part: "大胸筋・三角筋（前部）・上腕二頭筋", weight: "35", reps: "10", sets: "3" },
+      { name: "ショルダー・プレス", part: "三角筋（前中後部）・上腕三頭筋・僧帽筋", weight: "20", reps: "10", sets: "3" },
+      { name: "リア・デルトイド", part: "三角筋（後部）・僧帽筋", weight: "27.5", reps: "10", sets: "3" },
       { name: "バイセップス・カール", part: "上腕二頭筋", weight: "27.5", reps: "10", sets: "3" },
       { name: "トライセップ・プレス", part: "上腕三頭筋", weight: "42.5", reps: "10", sets: "3" },
-      { name: "プル・ダウン", part: "広背筋", weight: "27.5", reps: "10", sets: "3" },
-      { name: "ロー（ロウイング）", part: "広背筋", weight: "35", reps: "10", sets: "3" },
-      { name: "バック・エクステンション", part: "脊柱起立筋", weight: "50", reps: "10", sets: "3" },
-      { name: "アブドミナル", part: "腹筋", weight: "42.5", reps: "10", sets: "3" },
-      { name: "トーソ・ローテーション", part: "腹斜筋", weight: "42.5", reps: "10", sets: "3" },
+      { name: "ラット・プルダウン", part: "広背筋・上腕二頭筋・僧帽筋・大円筋", weight: "27.5", reps: "10", sets: "3" },
+      { name: "シーテッド・ロー", part: "広背筋・僧帽筋・上腕二頭筋", weight: "35", reps: "10", sets: "3" },
+      { name: "バック・エクステンション", part: "脊柱起立筋・大殿筋・ハムストリングス", weight: "50", reps: "10", sets: "3" },
+      { name: "アブドミナル", part: "腹直筋・腸腰筋・腹斜筋", weight: "42.5", reps: "10", sets: "3" },
+      { name: "トーソ・ローテーション", part: "腹斜筋・腹直筋", weight: "42.5", reps: "10", sets: "3" },
       { name: "ヒップ・アダクター", part: "内転筋群", weight: "35", reps: "10", sets: "3" },
-      { name: "ヒップ・アブダクター", part: "大殿筋", weight: "35", reps: "10", sets: "3" },
+      { name: "ヒップ・アブダクター", part: "大殿筋・中殿筋・小殿筋・大腿筋膜張筋", weight: "35", reps: "10", sets: "3" },
       { name: "レッグ・エクステンション", part: "大腿四頭筋", weight: "20", reps: "10", sets: "3" },
-      { name: "シーテッド・レッグプレス", part: "大腿四頭筋", weight: "35", reps: "10", sets: "3" },
-      { name: "レッグ・カール", part: "ハムストリングス", weight: "42.5", reps: "10", sets: "3" },
-      { name: "シーテッドレッグ・カール", part: "ハムストリングス", weight: "20", reps: "10", sets: "3" },
-      { name: "カーフ・エクステンション", part: "ふくらはぎ", weight: "42.5", reps: "10", sets: "3" },
-      { name: "ランニング・マシン", part: "有酸素運動", weight: "30", reps: "-", sets: "-" },
-      { name: "アップライト・バイク", part: "有酸素運動", weight: "30", reps: "-", sets: "-" },
-      { name: "リカンベント・バイク", part: "有酸素運動", weight: "30", reps: "-", sets: "-" }
+      { name: "シーテッド・レッグプレス", part: "大腿四頭筋・大殿筋・ハムストリングス・内転筋群", weight: "35", reps: "10", sets: "3" },
+      { name: "レッグ・カール", part: "ハムストリングス・ふくらはぎ", weight: "42.5", reps: "10", sets: "3" },
+      { name: "シーテッドレッグ・カール", part: "ハムストリングス・ふくらはぎ", weight: "20", reps: "10", sets: "3" },
+      { name: "カーフ・エクステンション", part: "下腿三頭筋・アキレス筋付近", weight: "42.5", reps: "10", sets: "3" },
+      { name: "インクライン・チェストプレス", part: "大胸筋・三角筋（前部）・上腕三頭筋", weight: "20", reps: "10", sets: "3" },
+      { name: "ハック・スクワット", part: "大腿四頭筋・大殿筋・ハムストリングス", weight: "20", reps: "10", sets: "3" },
+      { name: "グルート・ドライブ", part: "大殿筋・ハムストリングス", weight: "20", reps: "10", sets: "3" },
     ];
 
     function getMachineMaster() {
@@ -2231,7 +2232,13 @@
     });
 
     closeSettingsModalBtn.addEventListener('click', () => {
+      if (document.activeElement) document.activeElement.blur();
       settingsModal.style.display = 'none';
+      window.scrollTo(0, 0);
+      if (document.getElementById('historyTab').classList.contains('active')) {
+        renderHistory();
+      }
+      alert('設定を保存しました！');
     });
 
     // --- 歩行・走行ペース計算パネルの制御 ---
@@ -2630,9 +2637,22 @@
       document.getElementById('bodyMapModalTitle').innerText = titleText;
       const uniqueParts = [...new Set(partsArray.filter(p => p && p !== '-'))];
 
+      // 表記揺れ（別名・カッコ付き）を吸収して判定する関数
+      const isPartMatched = (svgPart, userPart) => {
+        if (userPart.includes(svgPart) || svgPart.includes(userPart)) return true;
+        // 三角筋のカッコ表記・前中後部対応
+        if (svgPart === '三角筋前側部' && /三角筋.*(前|中)/.test(userPart)) return true;
+        if (svgPart === '三角筋後部' && /三角筋.*(後|中)/.test(userPart)) return true;
+        // 腹直筋 -> 腹筋
+        if (svgPart === '腹筋' && userPart.includes('腹直筋')) return true;
+        // 下腿三頭筋 -> ふくらはぎ
+        if (svgPart === 'ふくらはぎ' && userPart.includes('下腿三頭筋')) return true;
+        return false;
+      };
+
       document.querySelectorAll('.muscle-part').forEach(el => {
         const partName = el.getAttribute('data-part');
-        const isMatched = uniqueParts.some(up => up.includes(partName) || partName.includes(up));
+        const isMatched = uniqueParts.some(up => isPartMatched(partName, up));
         el.classList.toggle('trained', isMatched);
       });
 
