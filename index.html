@@ -1143,21 +1143,77 @@
           </div>
         </div>
 
-        <!-- ③ 歩行・走行ペース設定 -->
+        <!-- ③ 歩行・走行ペース設定（計算パネル開閉付き） -->
         <div class="measure-card">
           <div style="font-size:0.95rem; font-weight:800; color:var(--accent-blue);">③ 基準ペース設定（1kmあたり）</div>
-          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.9rem;">
-            <span>歩行ペース (1km):</span>
-            <div>
-              <input type="number" id="setWalkMinInput" class="config-input" value="10" style="width:55px;"> 分
-              <input type="number" id="setWalkSecInput" class="config-input" value="0" style="width:55px;"> 秒
+
+          <!-- 歩行ペース行 -->
+          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.88rem; gap:4px;">
+            <span>歩行ペース:</span>
+            <div style="display:flex; align-items:center; gap:3px;">
+              <input type="number" id="setWalkMinInput" class="config-input" value="10" style="width:48px; padding:4px;"> 分
+              <input type="number" id="setWalkSecInput" class="config-input" value="0" style="width:48px; padding:4px;"> 秒
+              <button type="button" class="btn-header" id="openWalkPaceCalcBtn" style="padding:5px 8px; font-size:0.8rem; color:var(--accent-blue); border-color:var(--accent-blue); margin-left:2px;">計算</button>
             </div>
           </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.9rem;">
-            <span>走行ペース (1km):</span>
-            <div>
-              <input type="number" id="setRunMinInput" class="config-input" value="5" style="width:55px;"> 分
-              <input type="number" id="setRunSecInput" class="config-input" value="30" style="width:55px;"> 秒
+
+          <!-- 歩行ペース計算開閉パネル -->
+          <div id="walkPaceCalcPanel" style="display:none; background:#181d24; border:1px solid #334155; border-radius:8px; padding:10px; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; font-weight:800; color:var(--accent-blue);">
+              <span>🚶 歩行ペース計算（距離と時間から算出）</span>
+              <button type="button" id="closeWalkPaceCalcBtn" style="background:none; border:none; color:var(--text-sub); font-size:1.3rem; font-weight:900; cursor:pointer; line-height:1;">×</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem;">
+              <span>歩いた距離:</span>
+              <div>
+                <input type="number" id="walkCalcDistInput" class="config-input" value="1000" step="10" style="width:75px; padding:4px;"> m
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem;">
+              <span>かかった時間:</span>
+              <div>
+                <input type="number" id="walkCalcMinInput" class="config-input" value="10" style="width:52px; padding:4px;"> 分
+                <input type="number" id="walkCalcSecInput" class="config-input" value="0" style="width:52px; padding:4px;"> 秒
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; background:#0d1926; padding:6px 10px; border-radius:6px;">
+              <span style="font-size:0.85rem; color:var(--text-sub);">算出ペース: <strong id="walkCalcResultText" style="color:#fff; font-size:1.05rem;">10分00秒 /km</strong></span>
+              <button type="button" id="applyWalkPaceCalcBtn" style="background:var(--accent-blue); color:#031c0e; border:none; border-radius:6px; padding:6px 12px; font-weight:900; font-size:0.85rem; cursor:pointer;">採用</button>
+            </div>
+          </div>
+
+          <!-- 走行ペース行 -->
+          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.88rem; gap:4px; margin-top:4px;">
+            <span>走行ペース:</span>
+            <div style="display:flex; align-items:center; gap:3px;">
+              <input type="number" id="setRunMinInput" class="config-input" value="5" style="width:48px; padding:4px;"> 分
+              <input type="number" id="setRunSecInput" class="config-input" value="30" style="width:48px; padding:4px;"> 秒
+              <button type="button" class="btn-header" id="openRunPaceCalcBtn" style="padding:5px 8px; font-size:0.8rem; color:var(--accent-lap); border-color:var(--accent-lap); margin-left:2px;">計算</button>
+            </div>
+          </div>
+
+          <!-- 走行ペース計算開閉パネル -->
+          <div id="runPaceCalcPanel" style="display:none; background:#181d24; border:1px solid #334155; border-radius:8px; padding:10px; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; font-weight:800; color:var(--accent-lap);">
+              <span>🏃 走行ペース計算（距離と時間から算出）</span>
+              <button type="button" id="closeRunPaceCalcBtn" style="background:none; border:none; color:var(--text-sub); font-size:1.3rem; font-weight:900; cursor:pointer; line-height:1;">×</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem;">
+              <span>走った距離:</span>
+              <div>
+                <input type="number" id="runCalcDistInput" class="config-input" value="1000" step="10" style="width:75px; padding:4px;"> m
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem;">
+              <span>かかった時間:</span>
+              <div>
+                <input type="number" id="runCalcMinInput" class="config-input" value="5" style="width:52px; padding:4px;"> 分
+                <input type="number" id="runCalcSecInput" class="config-input" value="30" style="width:52px; padding:4px;"> 秒
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; background:#0d1926; padding:6px 10px; border-radius:6px;">
+              <span style="font-size:0.85rem; color:var(--text-sub);">算出ペース: <strong id="runCalcResultText" style="color:#fff; font-size:1.05rem;">5分30秒 /km</strong></span>
+              <button type="button" id="applyRunPaceCalcBtn" style="background:var(--accent-lap); color:#031c0e; border:none; border-radius:6px; padding:6px 12px; font-weight:900; font-size:0.85rem; cursor:pointer;">採用</button>
             </div>
           </div>
         </div>
