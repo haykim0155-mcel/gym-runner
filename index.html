@@ -176,7 +176,7 @@
     }
 
     .time-large {
-      font-size: 2.35rem;
+      font-size: 2.3rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: -1px;
@@ -185,7 +185,7 @@
     }
 
     .dist-sub-row {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--accent-blue);
       margin: 2px 0 4px 0;
@@ -195,7 +195,7 @@
       display: flex;
       justify-content: space-around;
       border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 6px;
+      padding-top: 5px;
       margin-top: 2px;
     }
 
@@ -205,36 +205,49 @@
       align-items: center;
     }
     .metric-label {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-sub);
     }
     .metric-val {
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
     }
 
-    /* 巨大タップボタン（195px固定 ＋ 3秒赤色ロック対応） */
+    .mode-lap-summary-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 5px;
+      margin-top: 5px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* 巨大タップボタン（164px固定 ＋ 3秒赤色ロック対応） */
     .huge-tap-btn {
       width: 100%;
-      height: 195px;
-      min-height: 195px;
-      max-height: 195px;
+      height: 164px;
+      min-height: 164px;
+      max-height: 164px;
       flex: none;
       border-radius: 16px;
       border: none;
       color: #031c0e;
       font-weight: 900;
-      font-size: 2.1rem;
+      font-size: 2.0rem;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(0,0,0,0.35);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
       touch-action: manipulation;
       background: linear-gradient(135deg, var(--accent-lap), var(--accent-lap-dark));
@@ -244,6 +257,9 @@
       transform: scale(0.98);
     }
     .huge-tap-btn.dash-btn {
+      height: 195px;
+      min-height: 195px;
+      max-height: 195px;
       background: linear-gradient(135deg, var(--accent-dash), #c25e00);
       color: #fff;
     }
@@ -254,7 +270,7 @@
       transform: none;
     }
     .tap-subtitle {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       opacity: 0.95;
     }
@@ -272,7 +288,7 @@
     }
 
     .ctrl-col {
-      width: 112px;
+      width: 92px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -291,8 +307,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 2px;
+      white-space: nowrap;
       touch-action: manipulation;
+      padding: 0 2px;
     }
     .btn-side-main.running {
       background: var(--accent-pause);
@@ -307,12 +324,13 @@
       flex: 2.2;
       border: none;
       border-radius: 6px;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 900;
       cursor: pointer;
       display: flex;
       justify-content: center;
       align-items: center;
+      white-space: nowrap;
       touch-action: manipulation;
       padding: 0;
     }
@@ -349,15 +367,15 @@
     }
 
     .lap-header {
-      padding: 4px 6px;
-      font-size: 0.9rem;
+      padding: 4px 5px;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text-sub);
       background: #13171e;
       display: grid;
-      grid-template-columns: 32px 1fr 64px 32px;
+      grid-template-columns: 28px 1fr 48px 56px 28px;
       align-items: center;
-      text-align: right;
+      text-align: center;
       border-bottom: 1px solid var(--card-border);
     }
     .lap-header > span:nth-child(1),
@@ -373,28 +391,50 @@
 
     .lap-row {
       display: grid;
-      grid-template-columns: 32px 1fr 64px 32px;
+      grid-template-columns: 28px 1fr 48px 56px 28px;
       align-items: center;
-      padding: 6px 6px;
-      font-size: 1.25rem;
+      padding: 6px 5px;
+      font-size: 1.18rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       border-bottom: 1px solid rgba(255,255,255,0.06);
-      text-align: right;
+      text-align: center;
+      gap: 2px;
     }
     .lap-row > span:nth-child(1),
     .lap-row > span:nth-child(2) {
       text-align: left;
     }
 
+    .btn-mode-toggle {
+      border: none;
+      border-radius: 6px;
+      padding: 4px 2px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+      width: 100%;
+      touch-action: manipulation;
+    }
+    .btn-mode-toggle.is-run {
+      background: rgba(0, 210, 106, 0.2);
+      border: 1px solid var(--accent-lap);
+      color: var(--accent-lap);
+    }
+    .btn-mode-toggle.is-walk {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
     .lap-select-laps {
       background: #101317;
       border: 1px solid #333f50;
-      color: var(--accent-blue);
+      color: #fff;
       border-radius: 6px;
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 800;
-      padding: 2px;
+      padding: 3px 1px;
       text-align: center;
       width: 100%;
     }
@@ -404,7 +444,7 @@
       border: none;
       color: #ef4444;
       font-weight: 900;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       cursor: pointer;
       padding: 0;
       line-height: 1;
@@ -474,7 +514,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       padding: 6px 4px;
     }
 
@@ -932,6 +972,11 @@
             <span class="metric-val" id="lapAvgTime">--:--.-</span>
           </div>
         </div>
+        <!-- 走行ラップ・歩行ラップ 1列表示（確定ラップのみで算出） -->
+        <div class="mode-lap-summary-row">
+          <span style="color:var(--accent-lap);">走行ラップ：<strong id="lapRunAvgDisplay">--:--.-</strong></span>
+          <span style="color:var(--accent-blue);">歩行ラップ：<strong id="lapWalkAvgDisplay">--:--.-</strong></span>
+        </div>
       </div>
 
       <!-- 巨大タップボタン（3秒赤色ロック機能付き） -->
@@ -944,7 +989,6 @@
       <div class="split-bottom-area" id="lapBottomArea">
         <div class="ctrl-col">
           <button class="btn-side-main" id="lapStartPauseBtn">
-            <span id="lapMainBtnIcon">▶</span>
             <span id="lapMainBtnText">スタート</span>
           </button>
           <button class="btn-side-sub btn-side-finish" id="lapFinishBtn">終了</button>
@@ -955,6 +999,7 @@
           <div class="lap-header">
             <span>#</span>
             <span>ラップタイム</span>
+            <span>走/歩</span>
             <span>周回</span>
             <span>消</span>
           </div>
@@ -1007,7 +1052,6 @@
       <div class="split-bottom-area" id="dashBottomArea">
         <div class="ctrl-col">
           <button class="btn-side-main dash-theme" id="dashStartPauseBtn">
-            <span id="dashMainBtnIcon">▶</span>
             <span id="dashMainBtnText">スタート</span>
           </button>
           <button class="btn-side-sub btn-side-finish" id="dashFinishBtn">終了</button>
@@ -1367,7 +1411,7 @@
             </div>
 
             <div style="display:flex; gap:8px;">
-              <button type="button" class="btn-side-main" id="toggleStepSensorBtn" style="height:48px; flex:2;">▶ 歩行計測スタート</button>
+              <button type="button" class="btn-side-main" id="toggleStepSensorBtn" style="height:48px; flex:2;">歩行計測スタート</button>
               <button type="button" class="btn-side-sub btn-side-finish" id="resetStepSensorBtn" style="height:48px; flex:1; font-size:1rem;">リセット</button>
             </div>
           </div>
@@ -1513,7 +1557,6 @@
     }
 
     function calcGymWorkload(gymList, weightKg) {
-      // 筋トレ1セットあたり約2.5分（動作+休憩）、有酸素種目は入力時間（分）で計算
       let totalMinutes = 0;
       let hasCardio = false;
       gymList.forEach(item => {
@@ -1527,7 +1570,7 @@
         }
       });
       const hours = totalMinutes / 60;
-      const mets = hasCardio ? 5.5 : 4.5; // 中〜高強度レジスタンストレーニング基準
+      const mets = hasCardio ? 5.5 : 4.5;
       const kcal = Math.round(mets * weightKg * hours * 1.05 * 10) / 10;
       const fatG = Math.round((kcal / 7.2) * 10) / 10;
       return {
@@ -1538,7 +1581,6 @@
       };
     }
 
-    // 過去ログにも柔軟に対応する運動量取得ヘルパー
     function getLogWorkload(log) {
       const weightKg = log.bodyWeightKg || getAppSettings().bodyWeightKg || 65;
       if (typeof log.kcal === 'number' && typeof log.fatG === 'number') {
@@ -1551,9 +1593,7 @@
         };
       }
 
-      // 旧データからのフォールバック計算
       if (log.type === '筋トレ') {
-        const count = (log.details && log.details.length) || 1;
         const dummyList = (log.details || []).map(d => ({
           part: (d.label || '').includes('有酸素') ? '有酸素運動' : '筋トレ',
           weight: '20',
@@ -1562,7 +1602,6 @@
         const res = calcGymWorkload(dummyList.length ? dummyList : [{ part: '筋トレ', sets: '3' }], weightKg);
         return { kcal: res.kcal, fatG: res.fatG, distKm: 0, durationMs: res.durationMs, basis: res.basis };
       } else {
-        // 文字列から距離(km)と時間(ms)を抽出
         let distKm = 0;
         const kmMatch = (log.distStr || '').match(/([\d.]+)\s*km/);
         const mMatch = (log.distStr || '').match(/([\d.]+)\s*m/);
@@ -1580,7 +1619,7 @@
     }
 
     // ==========================================
-    // マシン初期データ
+    // マシン初期データ（v3キーで最新リストを確実に反映）
     // ==========================================
     const INITIAL_MACHINE_MASTER = [
       { name: "チェスト・プレス", part: "大胸筋・上腕三頭筋・三角筋（前部）", weight: "27.5", reps: "10", sets: "3" },
@@ -1603,11 +1642,11 @@
       { name: "カーフ・エクステンション", part: "下腿三頭筋・アキレス筋付近", weight: "42.5", reps: "10", sets: "3" },
       { name: "インクライン・チェストプレス", part: "大胸筋・三角筋（前部）・上腕三頭筋", weight: "20", reps: "10", sets: "3" },
       { name: "ハック・スクワット", part: "大腿四頭筋・大殿筋・ハムストリングス", weight: "20", reps: "10", sets: "3" },
-      { name: "グルート・ドライブ", part: "大殿筋・ハムストリングス", weight: "20", reps: "10", sets: "3" },
+      { name: "グルート・ドライブ", part: "大殿筋・ハムストリングス", weight: "20", reps: "10", sets: "3" }
     ];
 
     function getMachineMaster() {
-      const saved = localStorage.getItem('gym_machine_master_v2');
+      const saved = localStorage.getItem('gym_machine_master_v3');
       if (saved) {
         try { return JSON.parse(saved); } catch(e){}
       }
@@ -1615,7 +1654,7 @@
     }
 
     function saveMachineMaster(data) {
-      localStorage.setItem('gym_machine_master_v2', JSON.stringify(data));
+      localStorage.setItem('gym_machine_master_v3', JSON.stringify(data));
     }
 
     function convertWeightVal(valStr, toUnit) {
@@ -1665,7 +1704,7 @@
     });
 
     // ==========================================
-    // 1. 周回計測ロジック
+    // 1. 周回計測ロジック（走/歩自動判別・削除ルール改訂・走行/歩行ラップ別平均）
     // ==========================================
     let lapTimer = null;
     let lapStartTime = 0;
@@ -1681,6 +1720,8 @@
     const lapTotalCount = document.getElementById('lapTotalCount');
     const lapCurrentTime = document.getElementById('lapCurrentTime');
     const lapAvgTime = document.getElementById('lapAvgTime');
+    const lapRunAvgDisplay = document.getElementById('lapRunAvgDisplay');
+    const lapWalkAvgDisplay = document.getElementById('lapWalkAvgDisplay');
     const lapListRows = document.getElementById('lapListRows');
     const lapCourseDistanceInput = document.getElementById('lapCourseDistance');
     const lapStartPauseBtn = document.getElementById('lapStartPauseBtn');
@@ -1690,6 +1731,21 @@
 
     function getTotalLapsCount() {
       return lapRecords.reduce((sum, item) => sum + item.lapCountMultiplier, 0);
+    }
+
+    // 設定された走行ペースと歩行ペースの中間値を基準に 'run' | 'walk' を自動判別
+    function detectLapModeAuto(lapMs, lapMultiplier) {
+      const s = getAppSettings();
+      const oneLapM = parseFloat(lapCourseDistanceInput.value) || 275;
+      const distKm = (oneLapM * lapMultiplier) / 1000;
+      if (distKm <= 0) return 'run';
+
+      const paceSecPerKm = (lapMs / 1000) / distKm;
+      const runSecPerKm = (s.runPaceMin * 60) + s.runPaceSec;
+      const walkSecPerKm = (s.walkPaceMin * 60) + s.walkPaceSec;
+      const thresholdSecPerKm = (runSecPerKm + walkSecPerKm) / 2;
+
+      return paceSecPerKm > thresholdSecPerKm ? 'walk' : 'run';
     }
 
     function updateLapDisplay() {
@@ -1706,12 +1762,28 @@
       lapDistDisplay.innerText = `${totalDistKm.toFixed(2)} km (${totalLaps} 周)`;
       lapTotalCount.innerText = totalLaps;
 
+      // 平均ラップ・走行ラップ・歩行ラップ（確定済みラップのみで算出）
       if (totalLaps > 0) {
         const confirmedLapMs = lapRecords.reduce((sum, item) => sum + item.lapTime, 0);
         lapAvgTime.innerText = formatTime(confirmedLapMs / totalLaps);
       } else {
         lapAvgTime.innerText = `--:--.-`;
       }
+
+      let runMs = 0, runLaps = 0;
+      let walkMs = 0, walkLaps = 0;
+      lapRecords.forEach(item => {
+        if (item.mode === 'walk') {
+          walkMs += item.lapTime;
+          walkLaps += item.lapCountMultiplier;
+        } else {
+          runMs += item.lapTime;
+          runLaps += item.lapCountMultiplier;
+        }
+      });
+
+      lapRunAvgDisplay.innerText = runLaps > 0 ? formatTime(runMs / runLaps) : '--:--.-';
+      lapWalkAvgDisplay.innerText = walkLaps > 0 ? formatTime(walkMs / walkLaps) : '--:--.-';
     }
 
     lapCourseDistanceInput.addEventListener('input', updateLapDisplay);
@@ -1732,12 +1804,14 @@
     function recordLapInternal(totalMs) {
       const lapMs = totalMs - lapLastTapMs;
       lapLastTapMs = totalMs;
+      const autoMode = detectLapModeAuto(lapMs, 1);
 
       lapRecords.push({
         id: Date.now() + Math.random(),
         lapTime: lapMs,
         totalTime: totalMs,
-        lapCountMultiplier: 1
+        lapCountMultiplier: 1,
+        mode: autoMode
       });
       renderLapList();
       updateLapDisplay();
@@ -1753,7 +1827,6 @@
         lapStartTime = Date.now();
         lapTimer = setInterval(updateLapDisplay, 60);
         lapStartPauseBtn.classList.add('running');
-        document.getElementById('lapMainBtnIcon').innerText = '⏸';
         document.getElementById('lapMainBtnText').innerText = '一時停止';
         lapSaveBtn.classList.remove('ready');
         vibrate();
@@ -1762,7 +1835,6 @@
         lapElapsed += Date.now() - lapStartTime;
         clearInterval(lapTimer);
         lapStartPauseBtn.classList.remove('running');
-        document.getElementById('lapMainBtnIcon').innerText = '▶';
         document.getElementById('lapMainBtnText').innerText = '再開';
         updateLapDisplay();
       }
@@ -1786,11 +1858,15 @@
       [...lapRecords].reverse().forEach((l, revIdx) => {
         const actualIdx = lapRecords.length - 1 - revIdx;
         const isCustom = l.lapCountMultiplier > 5;
+        const isWalk = l.mode === 'walk';
         const row = document.createElement('div');
         row.className = 'lap-row';
         row.innerHTML = `
-          <span style="color:var(--text-sub); font-size:0.9rem;">#${actualIdx + 1}</span>
+          <span style="color:var(--text-sub); font-size:0.85rem;">#${actualIdx + 1}</span>
           <span>${formatTime(l.lapTime)}</span>
+          <span>
+            <button type="button" class="btn-mode-toggle ${isWalk ? 'is-walk' : 'is-run'}">${isWalk ? '歩行' : '走行'}</button>
+          </span>
           <span>
             <select class="lap-select-laps" data-idx="${actualIdx}">
               <option value="1" ${l.lapCountMultiplier === 1 ? 'selected' : ''}>1周</option>
@@ -1805,30 +1881,53 @@
           <span><button class="btn-lap-del" data-idx="${actualIdx}">×</button></span>
         `;
 
+        // ワンタップ走/歩切替
+        row.querySelector('.btn-mode-toggle').addEventListener('click', () => {
+          lapRecords[actualIdx].mode = lapRecords[actualIdx].mode === 'walk' ? 'run' : 'walk';
+          renderLapList();
+          updateLapDisplay();
+        });
+
+        // 周回数変更（自動判別も再評価）
         row.querySelector('.lap-select-laps').addEventListener('change', (e) => {
           if (e.target.value === 'custom') {
             const input = prompt('周回数を半角数字で入力してください（例: 8）', l.lapCountMultiplier);
             const num = parseInt(input, 10);
             if (!isNaN(num) && num >= 1) {
               lapRecords[actualIdx].lapCountMultiplier = num;
+              lapRecords[actualIdx].mode = detectLapModeAuto(lapRecords[actualIdx].lapTime, num);
             }
             renderLapList();
             updateLapDisplay();
             return;
           }
-          lapRecords[actualIdx].lapCountMultiplier = parseInt(e.target.value, 10);
+          const mult = parseInt(e.target.value, 10);
+          lapRecords[actualIdx].lapCountMultiplier = mult;
+          lapRecords[actualIdx].mode = detectLapModeAuto(lapRecords[actualIdx].lapTime, mult);
+          renderLapList();
           updateLapDisplay();
         });
 
+        // ラップ削除ルール：
+        // 1. 真ん中（最新以外）削除 -> 次のラップに時間加算
+        // 2. 最後（最新）削除 -> 時計動作中なら現在ラップに引き継ぎ、停止中なら単純削除
         row.querySelector('.btn-lap-del').addEventListener('click', () => {
+          const isLast = actualIdx === lapRecords.length - 1;
           const removed = lapRecords.splice(actualIdx, 1)[0];
-          const confirmedSum = lapRecords.reduce((sum, item) => sum + item.lapTime, 0);
 
-          if (!lapIsRunning) {
-            lapElapsed = confirmedSum;
-            lapLastTapMs = confirmedSum;
+          if (!isLast) {
+            // 直後のラップへ時間加算
+            lapRecords[actualIdx].lapTime += removed.lapTime;
           } else {
-            lapLastTapMs = Math.max(0, lapLastTapMs - removed.lapTime);
+            if (lapIsRunning) {
+              // 動作中：現在進行中のラップに時間を足す（基準時刻を前に戻す）
+              lapLastTapMs = Math.max(0, lapLastTapMs - removed.lapTime);
+            } else {
+              // 停止中：単純に削除して確定合計時間を総タイムへ
+              const confirmedSum = lapRecords.reduce((sum, item) => sum + item.lapTime, 0);
+              lapElapsed = confirmedSum;
+              lapLastTapMs = confirmedSum;
+            }
           }
 
           renderLapList();
@@ -1860,7 +1959,6 @@
         lapElapsed += Date.now() - lapStartTime;
         clearInterval(lapTimer);
         lapStartPauseBtn.classList.remove('running');
-        document.getElementById('lapMainBtnIcon').innerText = '▶';
         document.getElementById('lapMainBtnText').innerText = 'スタート';
 
         if (lapElapsed - lapLastTapMs > 300) {
@@ -1887,24 +1985,44 @@
       const distKm = (totalLaps * oneLapM) / 1000;
       const confirmedSum = lapRecords.reduce((s, i) => s + i.lapTime, 0);
       const weightKg = getAppSettings().bodyWeightKg || 65;
-      const workload = calcRunWorkload(distKm, totalMs, weightKg);
+
+      // 走行区間と歩行区間を分けて運動量（カロリー・脂肪）を精密計算
+      let runMs = 0, runLaps = 0, walkMs = 0, walkLaps = 0;
+      lapRecords.forEach(item => {
+        if (item.mode === 'walk') {
+          walkMs += item.lapTime;
+          walkLaps += item.lapCountMultiplier;
+        } else {
+          runMs += item.lapTime;
+          runLaps += item.lapCountMultiplier;
+        }
+      });
+
+      const runDistKm = (runLaps * oneLapM) / 1000;
+      const walkDistKm = (walkLaps * oneLapM) / 1000;
+      const runWl = runLaps > 0 ? calcRunWorkload(runDistKm, runMs, weightKg) : { kcal: 0, fatG: 0 };
+      const walkWl = walkLaps > 0 ? calcRunWorkload(walkDistKm, walkMs, weightKg) : { kcal: 0, fatG: 0 };
+      const totalKcal = Math.round((runWl.kcal + walkWl.kcal) * 10) / 10;
+      const totalFatG = Math.round((totalKcal / 7.2) * 10) / 10;
+
+      const basisText = `走行: ${runDistKm.toFixed(2)}km (${runLaps}周) / 歩行: ${walkDistKm.toFixed(2)}km (${walkLaps}周) / 体重: ${weightKg}kg`;
 
       const log = {
         id: Date.now(),
         date: getNowStamp(),
         type: '周回計測',
         timeStr: formatTime(totalMs),
-        distStr: `${distKm.toFixed(2)} km (${totalLaps}周)`,
+        distStr: `${distKm.toFixed(2)} km (${totalLaps}周 / 走${runLaps}・歩${walkLaps})`,
         avgLapStr: totalLaps > 0 ? formatTime(confirmedSum / totalLaps) : '--',
         distKm: distKm,
         durationMs: totalMs,
         bodyWeightKg: weightKg,
-        kcal: workload.kcal,
-        fatG: workload.fatG,
-        workloadBasis: workload.basis,
+        kcal: totalKcal,
+        fatG: totalFatG,
+        workloadBasis: basisText,
         details: lapRecords.map((l, i) => ({
           num: i + 1,
-          label: `${l.lapCountMultiplier}周`,
+          label: `${l.mode === 'walk' ? '歩行' : '走行'} ${l.lapCountMultiplier}周`,
           val: formatTime(l.lapTime)
         }))
       };
@@ -1924,7 +2042,7 @@
     });
 
     // ==========================================
-    // 2. ダッシュロジック
+    // 2. ダッシュロジック（ラップ削除ルールも同様に適用）
     // ==========================================
     let dashTimer = null;
     let dashStartTime = 0;
@@ -2001,7 +2119,6 @@
         dashStartTime = Date.now();
         dashTimer = setInterval(updateDashDisplay, 30);
         dashStartPauseBtn.classList.add('running');
-        document.getElementById('dashMainBtnIcon').innerText = '⏸';
         document.getElementById('dashMainBtnText').innerText = '一時停止';
         dashSaveBtn.classList.remove('ready');
         vibrate();
@@ -2010,7 +2127,6 @@
         dashElapsed += Date.now() - dashStartTime;
         clearInterval(dashTimer);
         dashStartPauseBtn.classList.remove('running');
-        document.getElementById('dashMainBtnIcon').innerText = '▶';
         document.getElementById('dashMainBtnText').innerText = '再開';
         updateDashDisplay();
       }
@@ -2050,14 +2166,19 @@
         });
 
         row.querySelector('.btn-lap-del').addEventListener('click', () => {
+          const isLast = actualIdx === dashLaps.length - 1;
           const removed = dashLaps.splice(actualIdx, 1)[0];
-          const confirmedSum = dashLaps.reduce((sum, item) => sum + item.lapTime, 0);
 
-          if (!dashIsRunning) {
-            dashElapsed = confirmedSum;
-            dashLastTapMs = confirmedSum;
+          if (!isLast) {
+            dashLaps[actualIdx].lapTime += removed.lapTime;
           } else {
-            dashLastTapMs = Math.max(0, dashLastTapMs - removed.lapTime);
+            if (dashIsRunning) {
+              dashLastTapMs = Math.max(0, dashLastTapMs - removed.lapTime);
+            } else {
+              const confirmedSum = dashLaps.reduce((sum, item) => sum + item.lapTime, 0);
+              dashElapsed = confirmedSum;
+              dashLastTapMs = confirmedSum;
+            }
           }
 
           dashLapCount.innerText = dashLaps.length;
@@ -2093,7 +2214,6 @@
         dashElapsed += Date.now() - dashStartTime;
         clearInterval(dashTimer);
         dashStartPauseBtn.classList.remove('running');
-        document.getElementById('dashMainBtnIcon').innerText = '▶';
         document.getElementById('dashMainBtnText').innerText = 'スタート';
 
         if (dashElapsed - dashLastTapMs > 200) {
@@ -2235,10 +2355,6 @@
       if (document.activeElement) document.activeElement.blur();
       settingsModal.style.display = 'none';
       window.scrollTo(0, 0);
-      if (document.getElementById('historyTab').classList.contains('active')) {
-        renderHistory();
-      }
-      alert('設定を保存しました！');
     });
 
     // --- 歩行・走行ペース計算パネルの制御 ---
@@ -2328,7 +2444,9 @@
       saveAppSettings(newSettings);
       applyHandLayout(newSettings.hand);
       document.getElementById('userStrideInput').value = newSettings.strideCm;
+      if (document.activeElement) document.activeElement.blur();
       settingsModal.style.display = 'none';
+      window.scrollTo(0, 0);
       if (document.getElementById('historyTab').classList.contains('active')) {
         renderHistory();
       }
@@ -2458,7 +2576,7 @@
       isStepMeasuring = true;
       window.addEventListener('devicemotion', handleDeviceMotion);
       toggleStepSensorBtn.classList.add('running');
-      toggleStepSensorBtn.innerText = '⏸ 計測ストップ';
+      toggleStepSensorBtn.innerText = '計測ストップ';
       sensorStatusText.innerText = '● 歩行振動を検知中... 1周歩いてください';
       sensorStatusText.style.color = '#00d26a';
       vibrate();
@@ -2468,7 +2586,7 @@
       isStepMeasuring = false;
       window.removeEventListener('devicemotion', handleDeviceMotion);
       toggleStepSensorBtn.classList.remove('running');
-      toggleStepSensorBtn.innerText = '▶ 歩行計測スタート';
+      toggleStepSensorBtn.innerText = '歩行計測スタート';
       sensorStatusText.innerText = '停止中';
       sensorStatusText.style.color = 'var(--text-sub)';
     }
@@ -2637,15 +2755,11 @@
       document.getElementById('bodyMapModalTitle').innerText = titleText;
       const uniqueParts = [...new Set(partsArray.filter(p => p && p !== '-'))];
 
-      // 表記揺れ（別名・カッコ付き）を吸収して判定する関数
       const isPartMatched = (svgPart, userPart) => {
         if (userPart.includes(svgPart) || svgPart.includes(userPart)) return true;
-        // 三角筋のカッコ表記・前中後部対応
         if (svgPart === '三角筋前側部' && /三角筋.*(前|中)/.test(userPart)) return true;
         if (svgPart === '三角筋後部' && /三角筋.*(後|中)/.test(userPart)) return true;
-        // 腹直筋 -> 腹筋
         if (svgPart === '腹筋' && userPart.includes('腹直筋')) return true;
-        // 下腿三頭筋 -> ふくらはぎ
         if (svgPart === 'ふくらはぎ' && userPart.includes('下腿三頭筋')) return true;
         return false;
       };
@@ -2889,6 +3003,9 @@
     saveDefaultsBtn.addEventListener('click', () => {
       const updatedMaster = collectCurrentEditRows();
       saveMachineMaster(updatedMaster);
+      // 現在の入力カードのプルダウンも最新順・最新名へ再描画
+      gymEntriesContainer.innerHTML = '';
+      gymEntriesContainer.appendChild(createGymCard(false));
       alert('器材の順番とデフォルト基準値を保存しました！');
       defaultEditModal.style.display = 'none';
     });
@@ -2987,7 +3104,6 @@
       const logs = getLogs();
       const box = document.getElementById('historyList');
 
-      // 年と月の選択肢を抽出
       const currentYearVal = historyFilterYear.value;
       const currentMonthVal = historyFilterMonth.value;
       const yearsSet = new Set();
@@ -3014,7 +3130,6 @@
         sortedMonths.map(m => `<option value="${m}">${m}月</option>`).join('');
       if (sortedMonths.includes(currentMonthVal)) historyFilterMonth.value = currentMonthVal;
 
-      // 項目・年・月で絞り込み
       const typeFilter = historyFilterType.value;
       const yearFilter = historyFilterYear.value;
       const monthFilter = historyFilterMonth.value;
@@ -3032,7 +3147,6 @@
         return true;
       });
 
-      // トータル集計計算
       let sumDistKm = 0;
       let sumDurationMs = 0;
       let sumKcal = 0;
