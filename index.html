@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>LAP & GYM TRACKER</title>
+  <title>GYM TRAINER</title>
   <style>
     :root {
       --bg: #101317;
@@ -29,19 +29,28 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     }
 
-    body {
+    html, body {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
       background-color: var(--bg);
       color: var(--text);
+    }
+
+    body {
       display: flex;
       flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-      padding-bottom: calc(36px + env(safe-area-inset-bottom, 15px));
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 12px));
     }
 
     header {
       background: #14181f;
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 8px 12px;
+      padding: calc(10px + max(env(safe-area-inset-top, 0px), 34px)) 12px 8px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1072,12 +1081,9 @@
 
     <!-- 3. 筋トレタブ -->
     <div class="tab-pane" id="gymTab">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-shrink:0; gap:6px;">
-        <span style="font-size:1.05rem; font-weight:800;">マシン・種目記録</span>
-        <div style="display:flex; gap:6px;">
-          <button class="btn-header" id="openCurrentBodyMapBtn" style="background:#2b1d3d; border-color:var(--accent-gym); color:#e9d5ff; font-size:0.9rem; padding:6px 10px;">🧍 部位マップ</button>
-          <button class="btn-header" id="openDefaultEditModalBtn" style="color:var(--accent-gym); font-size:0.9rem; padding:6px 10px;">⚙ デフォルト編集</button>
-        </div>
+      <div style="display:flex; gap:8px; flex-shrink:0;">
+        <button class="btn-header" id="openCurrentBodyMapBtn" style="flex:1; background:#2b1d3d; border-color:var(--accent-gym); color:#e9d5ff; font-size:0.95rem; padding:9px 6px; white-space:nowrap;">🧍 部位マップ</button>
+        <button class="btn-header" id="openDefaultEditModalBtn" style="flex:1; color:var(--accent-gym); font-size:0.95rem; padding:9px 6px; white-space:nowrap;">⚙ デフォルト編集</button>
       </div>
 
       <div class="gym-scroll-container" id="gymScrollArea">
@@ -2351,10 +2357,22 @@
       settingsModal.style.display = 'flex';
     });
 
-    closeSettingsModalBtn.addEventListener('click', () => {
+    // スクロール位置を強制リセットする共通処理
+    function resetViewportScroll() {
       if (document.activeElement) document.activeElement.blur();
-      settingsModal.style.display = 'none';
       window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }, 60);
+    }
+
+    closeSettingsModalBtn.addEventListener('click', () => {
+      settingsModal.style.display = 'none';
+      resetViewportScroll();
     });
 
     // --- 歩行・走行ペース計算パネルの制御 ---
@@ -2444,9 +2462,8 @@
       saveAppSettings(newSettings);
       applyHandLayout(newSettings.hand);
       document.getElementById('userStrideInput').value = newSettings.strideCm;
-      if (document.activeElement) document.activeElement.blur();
       settingsModal.style.display = 'none';
-      window.scrollTo(0, 0);
+      resetViewportScroll();
       if (document.getElementById('historyTab').classList.contains('active')) {
         renderHistory();
       }
@@ -2654,24 +2671,56 @@
     });
 
     // ==========================================
-    // 3. 筋トレロジック ＆ 部位マップポップアップ
+    // 3. 筋トレロジック ＆ 入力内容の自動保持
     // ==========================================
     const gymEntriesContainer = document.getElementById('gymEntriesContainer');
     const btnAddExercise = document.getElementById('btnAddExercise');
     const btnSaveGymAll = document.getElementById('btnSaveGymAll');
+    const gymTotalMemo = document.getElementById('gymTotalMemo');
 
-    function createGymCard(startBlank = false) {
+    // 入力中の筋トレカードとメモを一時保存（ドラフト保持）
+    function saveGymDraft() {
+      const cards = gymEntriesContainer.querySelectorAll('.gym-card');
+      const items = [];
+      cards.forEach(card => {
+        items.push({
+          name: card.querySelector('.gym-machine-select').value,
+          part: card.querySelector('.gym-target-part').innerText,
+          weight: card.querySelector('.gym-weight-input').value,
+          reps: card.querySelector('.gym-reps-input').value,
+          sets: card.querySelector('.gym-sets-input').value
+        });
+      });
+      localStorage.setItem('gym_current_draft_v1', JSON.stringify({
+        items,
+        memo: gymTotalMemo.value
+      }));
+    }
+
+    function clearGymDraft() {
+      localStorage.removeItem('gym_current_draft_v1');
+    }
+
+    function createGymCard(startBlank = false, presetData = null) {
       const master = getMachineMaster();
       const unit = getAppSettings().weightUnit;
       const card = document.createElement('div');
       card.className = 'gym-card';
 
-      const defaultItem = startBlank ? { name: "", part: "-", weight: "", reps: "", sets: "" } : master[0];
+      const defaultItem = presetData
+        ? presetData
+        : (startBlank ? { name: "", part: "-", weight: "", reps: "", sets: "" } : master[0]);
+
+      const hasInMaster = master.some(m => m.name === defaultItem.name);
+      const extraOption = (defaultItem.name && !hasInMaster)
+        ? `<option value="${defaultItem.name}" selected>${defaultItem.name}</option>`
+        : '';
 
       const optionsHtml = `
-        <option value="" ${startBlank ? 'selected' : ''}>-- 選択 --</option>
+        <option value="" ${!defaultItem.name ? 'selected' : ''}>-- 選択 --</option>
+        ${extraOption}
         ${master.map(m => `
-          <option value="${m.name}" ${!startBlank && m.name === defaultItem.name ? 'selected' : ''}>${m.name}</option>
+          <option value="${m.name}" ${m.name === defaultItem.name ? 'selected' : ''}>${m.name}</option>
         `).join('')}
       `;
 
@@ -2718,6 +2767,7 @@
           weightInput.value = '';
           repsInput.value = '';
           setsInput.value = '';
+          saveGymDraft();
           return;
         }
         const currentMaster = getMachineMaster();
@@ -2728,11 +2778,17 @@
           repsInput.value = selected.reps;
           setsInput.value = selected.sets;
         }
+        saveGymDraft();
       });
+
+      weightInput.addEventListener('input', saveGymDraft);
+      repsInput.addEventListener('input', saveGymDraft);
+      setsInput.addEventListener('input', saveGymDraft);
 
       card.querySelector('.btn-remove-card').addEventListener('click', () => {
         if (gymEntriesContainer.children.length > 1) {
           card.remove();
+          saveGymDraft();
         } else {
           alert('最低1つの種目カードが必要です。');
         }
@@ -2741,10 +2797,32 @@
       return card;
     }
 
-    gymEntriesContainer.appendChild(createGymCard(false));
+    // 初期表示：一時保存データがあれば復元、なければ初期カード1枚
+    function restoreGymDraftOrInit() {
+      const saved = localStorage.getItem('gym_current_draft_v1');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed.items && parsed.items.length > 0) {
+            gymEntriesContainer.innerHTML = '';
+            parsed.items.forEach(item => {
+              gymEntriesContainer.appendChild(createGymCard(false, item));
+            });
+            gymTotalMemo.value = parsed.memo || '';
+            return;
+          }
+        } catch (e) {}
+      }
+      gymEntriesContainer.innerHTML = '';
+      gymEntriesContainer.appendChild(createGymCard(false));
+    }
+
+    restoreGymDraftOrInit();
+    gymTotalMemo.addEventListener('input', saveGymDraft);
 
     btnAddExercise.addEventListener('click', () => {
       gymEntriesContainer.appendChild(createGymCard(true));
+      saveGymDraft();
       document.getElementById('gymScrollArea').scrollTop = document.getElementById('gymScrollArea').scrollHeight;
     });
 
@@ -2844,12 +2922,14 @@
         }))
       };
 
+      // btnSaveGymAll の保存成功後のリセット部分
       saveLog(log);
+      clearGymDraft();
       alert(`本日の筋トレログを保存しました！\n推定消費カロリー: ${log.kcal} kcal / 脂肪燃焼: ${log.fatG} g`);
 
       gymEntriesContainer.innerHTML = '';
       gymEntriesContainer.appendChild(createGymCard(false));
-      document.getElementById('gymTotalMemo').value = '';
+      gymTotalMemo.value = '';
     });
 
     // ==========================================
@@ -3000,12 +3080,28 @@
       defaultEditModal.style.display = 'none';
     });
 
+    // デフォルト編集の保存（入力中の筋トレカードを維持したままプルダウンのみ更新）
     saveDefaultsBtn.addEventListener('click', () => {
       const updatedMaster = collectCurrentEditRows();
       saveMachineMaster(updatedMaster);
-      // 現在の入力カードのプルダウンも最新順・最新名へ再描画
+
+      const currentCardsData = [];
+      gymEntriesContainer.querySelectorAll('.gym-card').forEach(card => {
+        currentCardsData.push({
+          name: card.querySelector('.gym-machine-select').value,
+          part: card.querySelector('.gym-target-part').innerText,
+          weight: card.querySelector('.gym-weight-input').value,
+          reps: card.querySelector('.gym-reps-input').value,
+          sets: card.querySelector('.gym-sets-input').value
+        });
+      });
+
       gymEntriesContainer.innerHTML = '';
-      gymEntriesContainer.appendChild(createGymCard(false));
+      currentCardsData.forEach(data => {
+        gymEntriesContainer.appendChild(createGymCard(false, data));
+      });
+      saveGymDraft();
+
       alert('器材の順番とデフォルト基準値を保存しました！');
       defaultEditModal.style.display = 'none';
     });
