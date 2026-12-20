@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>GYM TRAINER</title>
+  <title>GYM RECORDER</title>
   <style>
     :root {
       --bg: #101317;
@@ -941,7 +941,7 @@
 <body>
 
   <header>
-    <div class="app-title">LAP & GYM TRACKER</div>
+    <div class="app-title">LAP & GYM RECORDER</div>
     <button class="btn-header" id="openSettingsModalBtn">⚙ 設定</button>
   </header>
 
@@ -1276,6 +1276,35 @@
             <button type="button" class="seg-btn" id="unitLbsBtn">lbs（ポンド）</button>
           </div>
         </div>
+
+        <!-- ⑤ BLEビーコン自動ラップ設定 -->
+        <div class="measure-card">
+          <div style="font-size:0.95rem; font-weight:800; color:var(--accent-blue);">⑤ BLEビーコン自動ラップ</div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" id="bleOffBtn">OFF</button>
+            <button type="button" class="seg-btn" id="bleOnBtn">ON（自動計測）</button>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.88rem; margin-top:4px;">
+            <span>検知デバイス名:</span>
+            <input type="text" id="setBleNameInput" class="config-input" value="Hayami BLE" style="width:130px; text-align:left;">
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.88rem;">
+            <span>反応する電波強度 (RSSI):</span>
+            <div>
+              <input type="number" id="setBleRssiInput" class="config-input" value="-65" style="width:65px;"> dBm以上
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.88rem;">
+            <span>再反応クールダウン:</span>
+            <div>
+              <input type="number" id="setBleCooldownInput" class="config-input" value="15" style="width:65px;"> 秒
+            </div>
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-sub); line-height:1.3;">
+            ※目安: -55dBm(約1m) / -65dBm(約2〜3m) / -75dBm(約5m)<br>
+            ※iOSブラウザでは「Bluefy」アプリ経由で動作します
+          </div>
+        </div>
       </div>
 
       <div class="modal-footer-tall">
@@ -1508,7 +1537,11 @@
       walkPaceSec: 0,
       runPaceMin: 5,
       runPaceSec: 30,
-      weightUnit: 'kg'    // 'kg' | 'lbs'
+      weightUnit: 'kg',    // 'kg' | 'lbs'
+      bleEnabled: false,
+      bleNamePrefix: 'Hayami BLE',
+      bleRssiThreshold: -65,
+      bleCooldownSec: 15
     };
 
     function getAppSettings() {
@@ -2305,6 +2338,24 @@
     let tempHand = 'left';
     let tempUnit = 'kg';
 
+    const bleOffBtn = document.getElementById('bleOffBtn');
+    const bleOnBtn = document.getElementById('bleOnBtn');
+    const setBleNameInput = document.getElementById('setBleNameInput');
+    const setBleRssiInput = document.getElementById('setBleRssiInput');
+    const setBleCooldownInput = document.getElementById('setBleCooldownInput');
+    let tempBleEnabled = false;
+
+    bleOffBtn.addEventListener('click', () => {
+      tempBleEnabled = false;
+      bleOffBtn.classList.add('active');
+      bleOnBtn.classList.remove('active');
+    });
+    bleOnBtn.addEventListener('click', () => {
+      tempBleEnabled = true;
+      bleOnBtn.classList.add('active');
+      bleOffBtn.classList.remove('active');
+    });
+
     function syncSettingsUI() {
       const s = getAppSettings();
       tempHand = s.hand;
@@ -2321,6 +2372,13 @@
       setWalkSecInput.value = s.walkPaceSec;
       setRunMinInput.value = s.runPaceMin;
       setRunSecInput.value = s.runPaceSec;
+
+      tempBleEnabled = !!s.bleEnabled;
+      bleOffBtn.classList.toggle('active', !tempBleEnabled);
+      bleOnBtn.classList.toggle('active', tempBleEnabled);
+      setBleNameInput.value = s.bleNamePrefix || 'Hayami BLE';
+      setBleRssiInput.value = s.bleRssiThreshold ?? -65;
+      setBleCooldownInput.value = s.bleCooldownSec ?? 15;
     }
 
     handLeftBtn.addEventListener('click', () => {
@@ -2439,7 +2497,11 @@
         walkPaceSec: parseInt(setWalkSecInput.value, 10) || 0,
         runPaceMin: parseInt(setRunMinInput.value, 10) || 0,
         runPaceSec: parseInt(setRunSecInput.value, 10) || 0,
-        weightUnit: tempUnit
+        weightUnit: tempUnit,
+        bleEnabled: tempBleEnabled,
+        bleNamePrefix: setBleNameInput.value.trim() || 'Hayami BLE',
+        bleRssiThreshold: parseInt(setBleRssiInput.value, 10) || -65,
+        bleCooldownSec: parseInt(setBleCooldownInput.value, 10) || 15
       };
 
       if (oldSettings.weightUnit !== newSettings.weightUnit) {
@@ -3329,6 +3391,97 @@
 
     // 起動時の初期設定反映
     applyHandLayout(getAppSettings().hand);
+    // ==========================================
+    // 5. BLEビーコン受信 & 自動ラップ & スリープ防止
+    // ==========================================
+    let bleScanObj = null;
+    let bleLastTriggerMs = 0;
+    let wakeLockObj = null;
+
+    async function requestKeepAwake() {
+      if ('wakeLock' in navigator) {
+        try {
+          wakeLockObj = await navigator.wakeLock.request('screen');
+        } catch (e) {}
+      }
+    }
+
+    function releaseKeepAwake() {
+      if (wakeLockObj) {
+        wakeLockObj.release().catch(() => {});
+        wakeLockObj = null;
+      }
+    }
+
+    function handleBleAdvertisement(event) {
+      if (!lapIsRunning) return;
+      const s = getAppSettings();
+      if (!s.bleEnabled) return;
+
+      const deviceName = event.device?.name || event.name || '';
+      const rssi = event.rssi;
+      if (typeof rssi !== 'number') return;
+
+      // 名前が一致するか確認（空欄なら全BLE対象）
+      if (s.bleNamePrefix && !deviceName.includes(s.bleNamePrefix)) return;
+
+      // しきい値以上 かつ クールダウン経過時のみ自動ラップ
+      const now = Date.now();
+      const cooldownMs = (s.bleCooldownSec || 15) * 1000;
+      if (rssi >= s.bleRssiThreshold && (now - bleLastTriggerMs) >= cooldownMs) {
+        bleLastTriggerMs = now;
+        const totalMs = lapElapsed + (now - lapStartTime);
+        recordLapInternal(totalMs);
+        triggerLap3SecLock();
+        vibrate([80, 40, 80]);
+      }
+    }
+
+    async function startBleBeaconScan() {
+      const s = getAppSettings();
+      if (!s.bleEnabled) return;
+      if (!navigator.bluetooth || typeof navigator.bluetooth.requestLEScan !== 'function') {
+        console.log('Web Bluetooth LEScan 非対応環境です（Bluefy / Capacitor で有効）');
+        return;
+      }
+      try {
+        stopBleBeaconScan();
+        navigator.bluetooth.addEventListener('advertisementreceived', handleBleAdvertisement);
+        bleScanObj = await navigator.bluetooth.requestLEScan({
+          acceptAllAdvertisements: true,
+          keepRepeatedDevices: true
+        });
+      } catch (err) {
+        alert('BLEスキャン開始エラー: ' + err.message);
+      }
+    }
+
+    function stopBleBeaconScan() {
+      if (bleScanObj && bleScanObj.active) {
+        try { bleScanObj.stop(); } catch (e) {}
+      }
+      bleScanObj = null;
+      if (navigator.bluetooth) {
+        navigator.bluetooth.removeEventListener('advertisementreceived', handleBleAdvertisement);
+      }
+    }
+
+    // スタート / 一時停止 / 終了 に自動連動
+    lapStartPauseBtn.addEventListener('click', () => {
+      if (lapIsRunning) {
+        requestKeepAwake();
+        bleLastTriggerMs = Date.now();
+        startBleBeaconScan();
+      } else {
+        stopBleBeaconScan();
+        releaseKeepAwake();
+      }
+    });
+
+    lapFinishBtn.addEventListener('click', () => {
+      stopBleBeaconScan();
+      releaseKeepAwake();
+    });
   </script>
 </body>
 </html>
